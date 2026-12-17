@@ -5,10 +5,14 @@ public abstract class Vehicle {
     private static final double DEFAULT_WIDTH = 60;
     private static final double DEFAULT_HEIGHT = 30;
     private static final double FRICTION = 220;
-    private static final double BOOST_FACTOR = 1.5;
+    private static final double BOOST_FACTOR = 1.6;
+    private static final double BOOST_ACCELERATION_FACTOR = 3;
+    private static final double BOOST_KICK = 0.3;
+    private static final double OVERSPEED_DECAY = 440;
     private static final double MIN_TURN_SPEED = 5;
     private static final double FULL_TURN_SPEED_RATIO = 0.3;
     private static final double MIN_TURN_FACTOR = 0.3;
+    private static final double TURN_SPEED_BONUS = 1;
 
     private String name;
     private double maxSpeed;
@@ -46,11 +50,13 @@ public abstract class Vehicle {
     public void accelerate(double dt) {
         double accel = acceleration;
         if (isBoosting()) {
-            accel = acceleration * 2;
+            accel = acceleration * BOOST_ACCELERATION_FACTOR;
         }
-        speed = speed + accel * dt;
-        if (speed > getCurrentMaxSpeed()) {
-            speed = getCurrentMaxSpeed();
+        if (speed < getCurrentMaxSpeed()) {
+            speed = speed + accel * dt;
+            if (speed > getCurrentMaxSpeed()) {
+                speed = getCurrentMaxSpeed();
+            }
         }
     }
 
@@ -91,7 +97,7 @@ public abstract class Vehicle {
         if (turnFactor < MIN_TURN_FACTOR) {
             turnFactor = MIN_TURN_FACTOR;
         }
-        double turn = handling * turnFactor * dt;
+        double turn = handling * turnFactor * (1 + TURN_SPEED_BONUS * speedRatio) * dt;
         if (speed < 0) {
             turn = -turn;
         }
@@ -114,8 +120,8 @@ public abstract class Vehicle {
             return;
         }
         double diff = angleDifference(targetHeading);
-        double speedRatio = Math.abs(speed) / maxSpeed;                 // NEW
-        double maxTurn = handling * (1 + speedRatio) * dt;              // CHANGED
+        double speedRatio = Math.abs(speed) / maxSpeed;
+        double maxTurn = handling * (1 + TURN_SPEED_BONUS * speedRatio) * dt;
         if (Math.abs(diff) <= maxTurn) {
             setHeading(targetHeading);
         } else if (diff > 0) {
@@ -143,7 +149,10 @@ public abstract class Vehicle {
         }
 
         if (speed > getCurrentMaxSpeed()) {
-            speed = getCurrentMaxSpeed();
+            speed = speed - OVERSPEED_DECAY * dt;
+            if (speed < getCurrentMaxSpeed()) {
+                speed = getCurrentMaxSpeed();
+            }
         }
 
         double radians = Math.toRadians(heading);
@@ -168,6 +177,12 @@ public abstract class Vehicle {
 
     public void startBoost(double seconds) {
         boostTimeLeft = seconds;
+        if (speed >= 0) {
+            speed = speed + maxSpeed * BOOST_KICK;
+            if (speed > getCurrentMaxSpeed()) {
+                speed = getCurrentMaxSpeed();
+            }
+        }
     }
 
     public void loseControl(double seconds) {
@@ -207,9 +222,9 @@ public abstract class Vehicle {
         return maxSpeed;
     }
 
-    public String getImageName() {                                       // NEW
-        return name.toLowerCase().replace(" ", "") + ".png";             // NEW
-    }                                                                    // NEW
+    public String getImageName() {
+        return name.toLowerCase().replace(" ", "") + ".png";
+    }
 
     public String getName() {
         return name;
