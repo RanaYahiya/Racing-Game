@@ -8,18 +8,17 @@ package com.racing.model;
  *
  * @author ihane
  */
-
-import com.mycompany.trackobjects.model.Player;
-import com.mycompany.trackobjects.model.Race;
-import com.mycompany.trackobjects.model.Track;
-
+import com.racing.model.Player;
+import com.racing.model.Race;
+import com.racing.model.Track;
 import java.util.Locale;
-
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
+
+
 
 public class Hud {
 
