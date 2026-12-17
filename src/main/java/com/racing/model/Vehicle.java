@@ -1,14 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.racing.model;
 
-/**
- *
- * @author ranay
- */
 public abstract class Vehicle {
+
     private static final double DEFAULT_WIDTH = 60;
     private static final double DEFAULT_HEIGHT = 30;
     private static final double FRICTION = 220;
@@ -21,7 +14,7 @@ public abstract class Vehicle {
     private double maxSpeed;
     private double acceleration;
     private double handling;
-    
+
     private double x;
     private double y;
     private double oldX;
@@ -32,7 +25,7 @@ public abstract class Vehicle {
     private double heading;
     private double boostTimeLeft;
     private double skidTimeLeft;
-    
+
     public Vehicle(String name, double maxSpeed, double acceleration, double handling) {
         this.name = name;
         this.maxSpeed = maxSpeed;
@@ -45,7 +38,8 @@ public abstract class Vehicle {
         this.boostTimeLeft = 0;
         this.skidTimeLeft = 0;
     }
-public abstract void onCollision();
+
+    public abstract void onCollision();
 
     public abstract String getSpecialEffect();
 
@@ -120,7 +114,8 @@ public abstract void onCollision();
             return;
         }
         double diff = angleDifference(targetHeading);
-        double maxTurn = handling * dt;
+        double speedRatio = Math.abs(speed) / maxSpeed;                 // NEW
+        double maxTurn = handling * (1 + speedRatio) * dt;              // CHANGED
         if (Math.abs(diff) <= maxTurn) {
             setHeading(targetHeading);
         } else if (diff > 0) {
@@ -211,9 +206,11 @@ public abstract void onCollision();
         }
         return maxSpeed;
     }
-    public String getImageName() {
-        return name.toLowerCase().replace(" ", "") + ".png";
-    }
+
+    public String getImageName() {                                       // NEW
+        return name.toLowerCase().replace(" ", "") + ".png";             // NEW
+    }                                                                    // NEW
+
     public String getName() {
         return name;
     }
@@ -280,4 +277,3 @@ public abstract void onCollision();
         heading = newHeading;
     }
 }
-    
