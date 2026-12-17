@@ -211,7 +211,9 @@ public abstract void onCollision();
         }
         return maxSpeed;
     }
-
+    public String getImageName() {
+        return name.toLowerCase().replace(" ", "") + ".png";
+    }
     public String getName() {
         return name;
     }
