@@ -9,9 +9,7 @@ package com.racing.model;
  * @author samaosama
  */
 public class Race {
- 
 
-    
     public static final int COUNTDOWN = 0;
     public static final int RACING = 1;
     public static final int FINISHED = 2;
@@ -128,7 +126,7 @@ public class Race {
         applyControls(index, vehicle, dt);
         vehicle.update(dt);
 
-        handleCollisions(vehicle);
+        handleCollisions(vehicle, upInput[index], dt);
         handleLapsAndFinish(player, vehicle);
     }
 
@@ -154,9 +152,21 @@ public class Race {
         }
     }
 
-       private static final double WALL_SLIDE_SPEED_LOSS = 0.06;
+    private static final double WALL_SLIDE_SPEED_LOSS = 0.03;
+    private static final double WALL_STOP_SPEED_LOSS = 0.12;
+    private static final double WALL_SLIDE_MAX_ANGLE = 45;
 
-    private void handleCollisions(Vehicle vehicle) {
+    private void touchWall(Vehicle vehicle, double wallDirection, boolean gas, double dt) {
+        boolean slightTouch = Math.abs(vehicle.angleDifference(wallDirection)) < WALL_SLIDE_MAX_ANGLE;
+        if (gas && slightTouch) {
+            vehicle.loseSpeed(WALL_SLIDE_SPEED_LOSS);
+            vehicle.steerToward(wallDirection, dt * 0.5);
+        } else {
+            vehicle.loseSpeed(WALL_STOP_SPEED_LOSS);
+        }
+    }
+
+    private void handleCollisions(Vehicle vehicle, boolean gas, double dt) {
         if (track.hitsWall(vehicle)) {
             double newX = vehicle.getX();
             double newY = vehicle.getY();
@@ -166,11 +176,11 @@ public class Race {
 
             vehicle.setPosition(newX, oldY);
             if (!track.hitsWall(vehicle)) {
-                vehicle.loseSpeed(WALL_SLIDE_SPEED_LOSS);
+                touchWall(vehicle, Math.cos(Math.toRadians(vehicle.getHeading())) >= 0 ? 0 : 180, gas, dt);
             } else {
                 vehicle.setPosition(oldX, newY);
                 if (!track.hitsWall(vehicle)) {
-                    vehicle.loseSpeed(WALL_SLIDE_SPEED_LOSS);
+                    touchWall(vehicle, Math.sin(Math.toRadians(vehicle.getHeading())) >= 0 ? 90 : 270, gas, dt);
                 } else {
                     vehicle.setPosition(oldX, oldY);
                     vehicle.loseSpeed(WALL_SPEED_KEEP_RATIO);
@@ -252,4 +262,3 @@ public class Race {
         return winner;
     }
 }
-
