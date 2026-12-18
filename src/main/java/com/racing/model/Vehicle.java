@@ -9,7 +9,6 @@ public abstract class Vehicle {
     private static final double BOOST_ACCELERATION_FACTOR = 3;
     private static final double BOOST_KICK = 0.3;
     private static final double OVERSPEED_DECAY = 440;
-    private static final double MIN_TURN_SPEED = 5;
     private static final double FULL_TURN_SPEED_RATIO = 0.3;
     private static final double MIN_TURN_FACTOR = 0.3;
     private static final double TURN_SPEED_BONUS = 1;
@@ -84,9 +83,6 @@ public abstract class Vehicle {
 
     public void steer(int direction, double dt) {
         if (isSkidding()) {
-            return;
-        }
-        if (Math.abs(speed) < MIN_TURN_SPEED) {
             return;
         }
         double speedRatio = Math.abs(speed) / maxSpeed;
