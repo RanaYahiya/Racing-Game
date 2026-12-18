@@ -2,9 +2,9 @@ package com.racing.model;
 
 public class Bike extends Vehicle {
 
-    private static final double MAX_SPEED = 280;
-    private static final double ACCELERATION = 160;
-    private static final double HANDLING = 240;
+    private static final double MAX_SPEED = 140;
+    private static final double ACCELERATION = 100;
+    private static final double HANDLING = 200;
     private static final double SPEED_LOSS = 0.55;
 
     public Bike() {
