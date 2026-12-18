@@ -8,6 +8,7 @@ import com.racing.model.SportsCar;
 import com.racing.model.Truck;
 import com.racing.model.Vehicle;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
@@ -21,9 +22,9 @@ import javafx.scene.layout.VBox;
  */
 public class VehiclePicker extends VBox {
     
-private static final double SPEED_SCALE = 450;
-    private static final double ACCELERATION_SCALE = 300;
-    private static final double HANDLING_SCALE = 250;
+private static final double SPEED_SCALE = 250;
+    private static final double ACCELERATION_SCALE = 125;
+    private static final double HANDLING_SCALE = 220;
 
     private ComboBox<String> vehicleChoice;
     private ImageView vehicleImage;
@@ -35,9 +36,10 @@ private static final double SPEED_SCALE = 450;
     public VehiclePicker(String playerName) {
         super(10);
         setAlignment(Pos.CENTER);
+        setStyle("-fx-background-color: #2a3441; -fx-background-radius: 15; -fx-padding: 25;");
+        setPrefWidth(400);
 
         Label nameLabel = new Label(playerName);
-        nameLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
 
         vehicleChoice = new ComboBox<>();
         vehicleChoice.getItems().addAll("Sports Car", "Truck", "Bike");
@@ -63,6 +65,14 @@ private static final double SPEED_SCALE = 450;
             effectLabel
         );
 
+        for (Node child : getChildren()) {
+            if (child instanceof Label) {
+                child.setStyle("-fx-text-fill: white; -fx-font-size: 16px;");
+            }
+        }
+        nameLabel.setStyle("-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;");
+        effectLabel.setStyle("-fx-text-fill: #fdd835; -fx-font-size: 15px;");
+        effectLabel.setWrapText(true);
         vehicleChoice.setOnAction(e -> updateVehicle());
         updateVehicle();
     }
@@ -100,6 +110,8 @@ private static final double SPEED_SCALE = 450;
         effectLabel.setText(sample.getSpecialEffect());
     }
 }
+
+
    
 
     
