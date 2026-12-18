@@ -43,41 +43,46 @@ public class WinnerPopup {
         panel.setMaxSize(350, VBox.USE_PREF_SIZE);
 
         panel.setStyle(
-                "-fx-background-color: #A855F7;"
-                + "-fx-background-radius: 20;"
-                + "-fx-border-color: #FFD700;"
-                + "-fx-border-radius: 20;"
-                + "-fx-border-width: 2;"
-        );
+    "-fx-background-color: #FFE4F3;"
+    + "-fx-background-radius: 40;"
+    + "-fx-border-color: #FF69B4;"
+    + "-fx-border-radius: 40;"
+    + "-fx-border-width: 2;"
+);
 
-        heading.setStyle(
-                "-fx-font-size: 30px;"
-                + "-fx-font-weight: bold;"
-                + "-fx-text-fill: #FFD700;"
-        );
+heading.setStyle(
+    "-fx-font-family: 'Georgia';"
+    + "-fx-font-size: 30px;"
+    + "-fx-font-weight: bold;"
+    + "-fx-text-fill: #D60077;"
+);
 
-        winner.setStyle(
-                "-fx-font-size: 26px;"
-                + "-fx-text-fill: #172554;"
-        );
+winner.setStyle(
+    "-fx-font-family: 'Georgia';"
+    + "-fx-font-size: 26px;"
+    + "-fx-text-fill: #AD1457;"
+);
 
-        raceTime.setStyle(
-                "-fx-font-size: 18px;"
-                + "-fx-text-fill: #CCCCCC;"
-        );
+raceTime.setStyle(
+    "-fx-font-family: 'Georgia';"
+    + "-fx-font-size: 20px;"
+    + "-fx-text-fill: #A64D7D;"
+);
 
-        restart.setStyle(
-                "-fx-background-color: #FFD700;"
-                + "-fx-text-fill: #172554;"
-                + "-fx-font-weight: bold;"
-                + "-fx-background-radius: 8;"
-        );
+restart.setStyle(
+    "-fx-background-color: #E91E8C;"
+    + "-fx-text-fill: #FFFFFF;"
+    + "-fx-font-family: 'Georgia';"
+    + "-fx-font-weight: bold;"
+    + "-fx-background-radius: 30;"
+);
 
-        backToMenu.setStyle(
-                "-fx-background-color: #172554;"
-                + "-fx-text-fill: #FFFFFF;"
-                + "-fx-background-radius: 8;"
-        );
+backToMenu.setStyle(
+    "-fx-background-color: #FFFFFF;"
+    + "-fx-text-fill: #D60077;"
+    + "-fx-font-family: 'Georgia';"
+    + "-fx-background-radius: 30;"
+);
 
         restart.setPrefWidth(200);
         backToMenu.setPrefWidth(200);
@@ -85,12 +90,14 @@ public class WinnerPopup {
         panel.setVisible(false);
     }
 
-    public void show(String winnerName, double finishTime) {
+   public void show(String winnerName, double finishTime) {
 
-        winner.setText(winnerName);
-        raceTime.setText("Time: " + finishTime + "s");
-        panel.setVisible(true);
-    }
+    winner.setText(winnerName);
+
+    raceTime.setText("Time: " + String.format(java.util.Locale.US, "%.2f", finishTime) + "s");
+
+    panel.setVisible(true);
+}
 
     public void hide() {
 
