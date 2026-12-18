@@ -238,10 +238,6 @@ public class RaceScene {
         gc.translate(x, y);
         gc.rotate(vehicle.getHeading());
 
-        if (vehicle.getHeading() > 90 && vehicle.getHeading() < 270) {
-            gc.scale(1, -1);
-        }
-
         gc.drawImage(image, -width / 2, -height / 2,
                 width, height);
 
