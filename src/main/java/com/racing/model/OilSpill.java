@@ -11,7 +11,7 @@ public class OilSpill extends TrackObject {
 
     private static final double WIDTH = 60;
     private static final double HEIGHT = 60;
-    private static final double  DURATION = 1.0;
+    private static final double  DURATION = 0.6;
     private static final String IMAGE_NAME = "oil.png";
 
     public OilSpill(double x, double y) {
@@ -20,8 +20,8 @@ public class OilSpill extends TrackObject {
 
     @Override
     public void applyEffect(Vehicle v) {
-        v.loseControl(DURATION);
+        if (!v.isSkidding()) {
+            v.loseControl(DURATION);
+        }
     }
 }
-
-

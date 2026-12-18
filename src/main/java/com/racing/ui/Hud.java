@@ -22,10 +22,10 @@ public class Hud {
     private static final Font TIMER_FONT =
             Font.font("Arial", FontWeight.BOLD, 28);
 
-    private static final double MARGIN = 12;
-    private static final double PANEL_WIDTH = 200;
-    private static final double PANEL_HEIGHT = 96;
-    private static final double TIMER_Y = 36;
+    private static final double MARGIN = 2;
+    private static final double PANEL_WIDTH = 250;
+    private static final double PANEL_HEIGHT = 48;
+    private static final double TIMER_Y = 38;
 
     private static final Color[] PLAYER_COLORS = {
         Color.CYAN,
@@ -73,17 +73,16 @@ public class Hud {
         );
 
         gc.setFill(color);
-        gc.fillText(player.getName(), x + 10, y + 22);
+        gc.fillText(
+                player.getName() + " - " + player.getVehicle().getName(),
+                x + 10, y + 20
+        );
 
         gc.setFill(Color.WHITE);
-        gc.fillText(
-                player.getVehicle().getName(),
-                x + 10, y + 44
-        );
 
         if (player.isFinished()) {
 
-            gc.fillText("FINISHED", x + 10, y + 66);
+            gc.fillText("FINISHED", x + 10, y + 40);
 
         } else {
 
@@ -93,13 +92,9 @@ public class Hud {
             );
 
             gc.fillText(
-                    "Lap " + lap + " / " + totalLaps,
-                    x + 10, y + 66
-            );
-
-            gc.fillText(
-                    "Speed: " + speed,
-                    x + 10, y + 88
+                    "Lap " + lap + " / " + totalLaps
+                            + "   Speed: " + speed,
+                    x + 10, y + 40
             );
         }
     }
