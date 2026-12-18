@@ -4,14 +4,14 @@ public abstract class Vehicle {
 
     private static final double DEFAULT_WIDTH = 60;
     private static final double DEFAULT_HEIGHT = 30;
-    private static final double FRICTION = 220;
+    private static final double FRICTION = 150;
     private static final double BOOST_FACTOR = 1.6;
     private static final double BOOST_ACCELERATION_FACTOR = 3;
     private static final double BOOST_KICK = 0.3;
     private static final double OVERSPEED_DECAY = 440;
     private static final double FULL_TURN_SPEED_RATIO = 0.3;
     private static final double MIN_TURN_FACTOR = 0.3;
-    private static final double TURN_SPEED_BONUS = 1;
+    private static final double TURN_SPEED_BONUS = 0.5;
 
     private String name;
     private double maxSpeed;
