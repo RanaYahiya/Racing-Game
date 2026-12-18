@@ -154,10 +154,28 @@ public class Race {
         }
     }
 
+       private static final double WALL_SLIDE_SPEED_LOSS = 0.06;
+
     private void handleCollisions(Vehicle vehicle) {
         if (track.hitsWall(vehicle)) {
+            double newX = vehicle.getX();
+            double newY = vehicle.getY();
             vehicle.revertToPreviousPosition();
-            vehicle.loseSpeed(WALL_SPEED_KEEP_RATIO);
+            double oldX = vehicle.getX();
+            double oldY = vehicle.getY();
+
+            vehicle.setPosition(newX, oldY);
+            if (!track.hitsWall(vehicle)) {
+                vehicle.loseSpeed(WALL_SLIDE_SPEED_LOSS);
+            } else {
+                vehicle.setPosition(oldX, newY);
+                if (!track.hitsWall(vehicle)) {
+                    vehicle.loseSpeed(WALL_SLIDE_SPEED_LOSS);
+                } else {
+                    vehicle.setPosition(oldX, oldY);
+                    vehicle.loseSpeed(WALL_SPEED_KEEP_RATIO);
+                }
+            }
         }
 
         for (TrackObject obj : track.getObjects()) {
