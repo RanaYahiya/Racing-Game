@@ -16,7 +16,7 @@ import javafx.scene.layout.VBox;
  * @author fatma
  */
 public class SelectionScene {
-    private MainApp app;
+   private MainApp app;
     private VBox root;
 
     private VehiclePicker player1;
@@ -31,9 +31,10 @@ public class SelectionScene {
 
         root = new VBox(20);
         root.setAlignment(Pos.CENTER);
+        root.setStyle("-fx-background-color: linear-gradient(to bottom, #1e2a38, #0d1117);");
 
         Label title = new Label("Racing Game");
-        title.setStyle("-fx-font-size: 32px; -fx-font-weight: bold;");
+        title.setStyle("-fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: white;");
 
         player1 = new VehiclePicker("Player 1");
         player2 = new VehiclePicker("Player 2");
@@ -47,6 +48,10 @@ public class SelectionScene {
         lapsChoice.setValue(3);
 
         startButton = new Button("Start Race");
+        startButton.setStyle("-fx-background-color: #43a047; -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 50;");
+
+        Label lapsLabel = new Label("Number of Laps");
+        lapsLabel.setStyle("-fx-text-fill: white; -fx-font-size: 18px;");
         startButton.setOnAction(e -> {
             app.startRace(
                     player1.createVehicle(),
@@ -57,13 +62,14 @@ public class SelectionScene {
         root.getChildren().addAll(
             title,
             players,
-            new Label("Number of Laps"),
+            lapsLabel,
             lapsChoice,
             startButton
         );
     }
 
     public Scene getScene() {
-        return new Scene(root, 900, 600);
+        return new Scene(root, 1000, 700);
     }
 }
+
