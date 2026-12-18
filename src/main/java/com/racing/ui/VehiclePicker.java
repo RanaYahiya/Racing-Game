@@ -19,7 +19,9 @@ import javafx.scene.layout.VBox;
  *
  * @author fatma
  */
-public class VehiclePicker {
+public class VehiclePicker extends VBox {
+    
+
     private ComboBox<String> vehicleChoice;
 
     private ImageView vehicleImage;
@@ -111,3 +113,5 @@ public class VehiclePicker {
         }
     }
 }
+    
+
