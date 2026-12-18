@@ -21,97 +21,86 @@ import javafx.scene.layout.VBox;
  */
 public class VehiclePicker extends VBox {
     
+private static final double SPEED_SCALE = 450;
+    private static final double ACCELERATION_SCALE = 300;
+    private static final double HANDLING_SCALE = 250;
 
     private ComboBox<String> vehicleChoice;
-
     private ImageView vehicleImage;
-
     private ProgressBar speedBar;
     private ProgressBar accelerationBar;
     private ProgressBar handlingBar;
-
     private Label effectLabel;
 
     public VehiclePicker(String playerName) {
+        super(10);
+        setAlignment(Pos.CENTER);
 
-        setSpacing(10);
-
-        Label title = new Label(playerName);
+        Label nameLabel = new Label(playerName);
+        nameLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
 
         vehicleChoice = new ComboBox<>();
-
-        vehicleChoice.getItems().addAll(
-            "SportsCar",
-            "Truck",
-            "Bike"
-        );
-
-        vehicleChoice.setValue("SportsCar");
+        vehicleChoice.getItems().addAll("Sports Car", "Truck", "Bike");
+        vehicleChoice.setValue("Sports Car");
 
         vehicleImage = new ImageView();
-
-        vehicleImage.setFitWidth(180);
-        vehicleImage.setFitHeight(120);
+        vehicleImage.setFitWidth(120);
+        vehicleImage.setFitHeight(60);
         vehicleImage.setPreserveRatio(true);
 
         speedBar = new ProgressBar();
         accelerationBar = new ProgressBar();
         handlingBar = new ProgressBar();
-
         effectLabel = new Label();
 
-        vehicleChoice.setOnAction(e -> updateVehicle());
-
         getChildren().addAll(
-            title,
+            nameLabel,
             vehicleChoice,
             vehicleImage,
-            new Label("Speed"),
-            speedBar,
-            new Label("Acceleration"),
-            accelerationBar,
-            new Label("Handling"),
-            handlingBar,
+            new Label("Speed"), speedBar,
+            new Label("Acceleration"), accelerationBar,
+            new Label("Handling"), handlingBar,
             effectLabel
         );
 
+        vehicleChoice.setOnAction(e -> updateVehicle());
         updateVehicle();
     }
 
-    private void updateVehicle() {
-
+    // Builds a NEW vehicle object from whatever is selected
+    public Vehicle createVehicle() {
         String choice = vehicleChoice.getValue();
-
-        if (choice.equals("SportsCar")) {
-
-            speedBar.setProgress(0.9);
-            accelerationBar.setProgress(0.9);
-            handlingBar.setProgress(0.7);
-
-            effectLabel.setText("Special Effect: Turbo");
-
-        }
-
-        else if (choice.equals("Truck")) {
-
-            speedBar.setProgress(0.5);
-            accelerationBar.setProgress(0.4);
-            handlingBar.setProgress(0.6);
-
-            effectLabel.setText("Special Effect: Heavy vehicle");
-
-        }
-
-        else if (choice.equals("Bike")) {
-
-            speedBar.setProgress(0.7);
-            accelerationBar.setProgress(0.8);
-            handlingBar.setProgress(0.9);
-
-            effectLabel.setText("Special Effect: Bike ability");
-
+        if (choice.equals("Truck")) {
+            return new Truck();
+        } else if (choice.equals("Bike")) {
+            return new Bike();
+        } else {
+            return new SportsCar();
         }
     }
+
+    public VBox getPanel() {
+        return this;
+    }
+
+    // Refreshes the picture, the bars and the effect text
+    private void updateVehicle() {
+        Vehicle sample = createVehicle();
+
+        try {
+            vehicleImage.setImage(new Image(
+                getClass().getResourceAsStream("/images/" + sample.getImageName())));
+        } catch (Exception ex) {
+            vehicleImage.setImage(null);
+        }
+
+        speedBar.setProgress(sample.getMaxSpeed() / SPEED_SCALE);
+        accelerationBar.setProgress(sample.getAcceleration() / ACCELERATION_SCALE);
+        handlingBar.setProgress(sample.getHandling() / HANDLING_SCALE);
+        effectLabel.setText(sample.getSpecialEffect());
+    }
 }
+   
+
     
 
