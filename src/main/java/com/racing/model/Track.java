@@ -9,7 +9,7 @@
  * @author user
  */
 
-    package com.racing.model;
+package com.racing.model;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,18 +50,21 @@ private void addWall(double x, double y, double width, double height) {
 }
 
 private void buildWalls() {
-    addWall(0, 0, 1000, 50);     
-    addWall(0, 650, 1000, 50);   
-    addWall(0, 0, 50, 700);       
-    addWall(950, 0, 50, 700);     
-    addWall(185, 185, 630, 330); 
+   
+    addWall(0, 0, WIDTH, 75);              
+    addWall(0, HEIGHT - 75, WIDTH, 75);     
+    addWall(0, 0, 75, HEIGHT);              
+    addWall(WIDTH - 75, 0, 75, HEIGHT);     
+
+    
+    addWall(185, 185, 630, 330);
 }
 
 private void buildCheckpoints() {
-    checkpoints.add(new Checkpoint(0, 815, 300, 135, 20)); 
+    checkpoints.add(new Checkpoint(0, 815, 300, 135, 20));
     checkpoints.add(new Checkpoint(1, 490, 515, 20, 135));
-    checkpoints.add(new Checkpoint(2, 50, 300, 135, 20)); 
-    checkpoints.add(new Checkpoint(3, 300, 50, 20, 135)); 
+    checkpoints.add(new Checkpoint(2, 50, 300, 135, 20));
+    checkpoints.add(new Checkpoint(3, 300, 50, 20, 135));
 }
 
 private void buildObjects() {
@@ -148,4 +151,3 @@ public double getFinishHeight() {
     return FINISH_HEIGHT;
 }
 }
-
