@@ -3,7 +3,7 @@ package com.racing.model;
 public class SportsCar extends Vehicle {
 
     private static final double MAX_SPEED = 220;
-    private static final double ACCELERATION = 110;
+    private static final double ACCELERATION = 160;
     private static final double HANDLING = 150;
     private static final double SPEED_LOSS = 0.35;
     private static final double CONTROL_LOSS_SECONDS = 0.7;
