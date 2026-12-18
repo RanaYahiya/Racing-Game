@@ -6,9 +6,7 @@
                 <packaging>jar</packaging>
             </packagings>
             <goals>
-                <goal>javafx</goal>
-                <goal>:</goal>
-                <goal>run</goal>
+                <goal>javafx:run</goal>
             </goals>
         </action>
     </actions>
