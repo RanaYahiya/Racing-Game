@@ -19,10 +19,8 @@ public class Track {
 public static final double WIDTH = 1000;
 public static final double HEIGHT = 700;
 
-// the pink cat track picture (copy it to src/main/resources/images/track.png)
 private static final String IMAGE_NAME = "track.png";
 
-// checkered strip in the top straight
 private static final double FINISH_X = 490;
 private static final double FINISH_Y = 50;
 private static final double FINISH_WIDTH = 20;
