@@ -16,7 +16,8 @@ import javafx.scene.layout.VBox;
  * @author fatma
  */
 public class SelectionScene {
-     private VBox root;
+    private MainApp app;
+    private VBox root;
 
     private VehiclePicker player1;
     private VehiclePicker player2;
@@ -25,38 +26,32 @@ public class SelectionScene {
 
     private Button startButton;
 
-    public SelectionScene() {
+    public SelectionScene(MainApp app) {
+        this.app = app;
 
         root = new VBox(20);
+        root.setAlignment(Pos.CENTER);
 
         Label title = new Label("Racing Game");
+        title.setStyle("-fx-font-size: 32px; -fx-font-weight: bold;");
 
-        // Create the two player panels
         player1 = new VehiclePicker("Player 1");
         player2 = new VehiclePicker("Player 2");
 
         HBox players = new HBox(30);
+        players.setAlignment(Pos.CENTER);
+        players.getChildren().addAll(player1, player2);
 
-        players.getChildren().addAll(
-            player1,
-            player2
-        );
-
-        // Select number of laps
         lapsChoice = new ComboBox<>();
-
         lapsChoice.getItems().addAll(1, 3, 5);
         lapsChoice.setValue(3);
 
-        // Start race button
         startButton = new Button("Start Race");
-
         startButton.setOnAction(e -> {
-
-            // Get the selected vehicles
-            // Get the number of laps
-            // Start the race
-
+            app.startRace(
+                    player1.createVehicle(),
+                    player2.createVehicle(),
+                    lapsChoice.getValue());
         });
 
         root.getChildren().addAll(
@@ -69,8 +64,6 @@ public class SelectionScene {
     }
 
     public Scene getScene() {
-
         return new Scene(root, 900, 600);
     }
 }
-
